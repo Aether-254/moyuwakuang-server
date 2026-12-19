@@ -21,10 +21,31 @@
    - `event.pool`、`minutes-per-player`、`deadline`：按活动安排填写。奖池只在首次启动时读取。
    - `web.public-url`、`client-id`：填写自己的 HTTPS 地址和应用 ID。回调地址为 `<public-url>/callback`。
    - `java-help`、`web-help`：填写玩家实际使用的连接方式。
+   - `game-server`：可选，填写自己的 `wss://` 地址后启用网页版一键进服，见下文。
 4. 在服务进程的环境变量中设置 `LINUXDO_CLIENT_SECRET` 和 `HB_API_KEY`。不要把它们写进会公开的文件。
 5. 运行 `java -Xmx2G -jar paper.jar nogui`。首次运行后阅读并接受 `eula.txt`，再重新启动。
 
 未设置 `HB_API_KEY` 时服务器可以启动，但网页登录不可用，付款暂停。
+
+## 网页版一键进服
+
+在 `plugins/MoyuMine/config.yml` 的 `web` 下填写：
+
+```yaml
+game-server: "wss://你的域名/ws"
+```
+
+重启后，登录页会显示“打开网页版，直接进服”按钮。也可以直接分享 `<public-url>/play`。玩家打开后，TuffClient 会自动连接服务器，不需要进入多人游戏填写地址。进服后仍需输入登录页提供的 `/login` 登录码。
+
+`game-server` 必须是玩家能访问的 WebSocket 地址，仅有本开服包不会提供该入口。一种可用的搭配：
+
+- 前面放 [Velocity](https://papermc.io/downloads/velocity) 代理，安装 [EaglerXServer 1.1.1](https://modrinth.com/plugin/Gtsn3SWv/version/PN1bJIda)，由它接收 WebSocket 连接。
+- Paper 安装 [ViaVersion 5.12.2](https://modrinth.com/plugin/P1OZGk5p/version/cVhZ1kgN)、[ViaBackwards 5.12.2](https://modrinth.com/plugin/NpvuJQoq/version/1xHfYAKG) 和 [TuffXPlus 1.1.1](https://modrinth.com/plugin/ZgGTlstW/version/Re07rBWt)。
+- 用反向代理或隧道提供 HTTPS，将 `/ws` 转发到 Velocity，其余路径转发到登录页端口。
+- Velocity 设置 `online-mode = false` 和 `player-info-forwarding-mode = "legacy"`，Paper 的 `server.properties` 设置 `online-mode=false`，`spigot.yml` 设置 `bungeecord: true`。
+- 这种搭配的 Paper 后端为离线模式，必须只监听 `127.0.0.1`，不能直接公开。
+
+`game-client` 默认指向 TuffClient 1.1UT15 的 WASM 版。官方 JS 版页面不支持链接直连。TuffClient 更新后，如果旧页面失效，需要改成新版本的路径。
 
 ## 正式发放前
 

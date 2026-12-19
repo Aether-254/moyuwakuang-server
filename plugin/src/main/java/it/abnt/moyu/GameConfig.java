@@ -55,6 +55,8 @@ public final class GameConfig {
     public final Map<String, ShopItem> shop = new LinkedHashMap<>();
     public final List<ItemSpec> kit = new ArrayList<>();
     public final String webBind, publicUrl, javaHelp, webHelp;
+    /** Link that opens the web client and joins the server straight away; empty when not configured. */
+    public final String playUrl;
     public final int webPort, codeMinutes;
     public final String ldClientId, ldClientSecret, ldAuthorizeUrl, ldTokenUrl, ldUserUrl;
     public final String hbBaseUrl, hbApiKey;
@@ -169,6 +171,7 @@ public final class GameConfig {
             throw new IllegalArgumentException("web.public-url must be an HTTP(S) origin, without a path");
         javaHelp = c.getString("web.java-help", "");
         webHelp = c.getString("web.web-help", "");
+        playUrl = playUrl(c.getString("web.game-client", ""), c.getString("web.game-server", ""));
         ldClientId = c.getString("web.linuxdo.client-id", "");
         ldClientSecret = orEnv(c.getString("web.linuxdo.client-secret", ""), "LINUXDO_CLIENT_SECRET");
         ldAuthorizeUrl = c.getString("web.linuxdo.authorize-url");
@@ -185,6 +188,19 @@ public final class GameConfig {
 
     public String outNo(String ldId) {
         return "mc-" + eventId + "-" + ldId;
+    }
+
+    /** The web client reads ?server= and joins that address on load, so players type nothing. */
+    static String playUrl(String client, String server) {
+        if (server == null || server.isBlank()) return "";
+        URI ws = URI.create(server.trim());
+        if (ws.getHost() == null || ws.getUserInfo() != null || !("wss".equals(ws.getScheme()) || "ws".equals(ws.getScheme())))
+            throw new IllegalArgumentException("web.game-server must be a ws:// or wss:// address");
+        URI page = URI.create(require(client, "web.game-client").trim());
+        if (page.getHost() == null || page.getUserInfo() != null || page.getQuery() != null || page.getFragment() != null
+                || !("https".equals(page.getScheme()) || "http".equals(page.getScheme())))
+            throw new IllegalArgumentException("web.game-client must be an HTTP(S) page without a query");
+        return page + "?server=" + java.net.URLEncoder.encode(ws.toString(), java.nio.charset.StandardCharsets.UTF_8);
     }
 
     private static String require(String v, String key) {

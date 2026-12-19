@@ -44,7 +44,7 @@ Linux：
 ./gradlew --no-daemon :plugin:test :plugin:jar
 ```
 
-产物：`plugin/build/libs/plugin-0.1.0.jar`。
+产物：`plugin/build/libs/plugin-0.1.1.jar`。
 
 测试报告：`plugin/build/reports/tests/test/index.html`。首次运行会从构建文件声明的 Maven 仓库下载依赖；缓存完整后可以增加 `--offline`。Wrapper JAR 和发行包的校验依据为 [Gradle 官方校验表](https://gradle.org/release-checksums/)。
 

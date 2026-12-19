@@ -83,6 +83,12 @@ web:
   # Shown on the code page. Plain text.
   java-help: "Java 版 1.21.11：填写你的服务器地址"
   web-help: "网页版：填写你的网页客户端入口"
+  # One-click web client. Set game-server to your public wss:// address; the login page then shows a
+  # button and <public-url>/play opens the client already connecting. Empty hides both.
+  game-server: ""
+  # Client page that understands ?server=. The WASM build does, the JS build does not.
+  # The path contains the client version, update it when TuffClient releases a new one.
+  game-client: "https://beta.tuffclient.com/files/1_1UT15/WASM/"
   linuxdo:
     client-id: ""
     # Leave empty and set env LINUXDO_CLIENT_SECRET instead.

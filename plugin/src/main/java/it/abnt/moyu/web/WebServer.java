@@ -96,6 +96,10 @@ public final class WebServer implements AutoCloseable {
             switch (path) {
                 case "/" -> home(ex, null);
                 case "/login" -> startOAuth(ex);
+                case "/play" -> {
+                    if (cfg.playUrl.isEmpty()) send(ex, 404, page("网页版未开放", "<p>主办方还没有配置网页版入口</p>"));
+                    else redirect(ex, cfg.playUrl);
+                }
                 case "/callback" -> callback(ex);
                 case "/code" -> {
                     if ("POST".equals(method)) issueCode(ex);
@@ -141,7 +145,7 @@ public final class WebServer implements AutoCloseable {
             b.append("<p><b>管理员账号</b>：进服 /login 后获得 OP 和创造模式，不开局、不领奖。</p>");
             if (code != null) {
                 b.append("<p>进服后在聊天框输入：</p><pre class=code>/login ").append(code).append("</pre>")
-                        .append("<p class=muted>").append(cfg.codeMinutes).append(" 分钟内有效，只能用一次。</p>");
+                        .append("<p class=muted>").append(cfg.codeMinutes).append(" 分钟内有效，只能用一次。</p>").append(playButton(cfg.playUrl));
             }
             b.append("<form method=post action=\"/code\"><button class=btn>")
                     .append(code == null ? "拿登录码" : "再拿一个").append("</button>").append(csrfInput(ex)).append("</form>");
@@ -172,7 +176,7 @@ public final class WebServer implements AutoCloseable {
             }
             b.append("<form method=post action=\"/code\"><button class=btn>")
                     .append(code == null ? "拿登录码" : "再拿一个").append("</button>").append(csrfInput(ex)).append("</form>")
-                    .append("<h3>怎么进服</h3><p>").append(html(cfg.javaHelp)).append("</p><p>")
+                    .append("<h3>怎么进服</h3>").append(playButton(cfg.playUrl)).append("<p>").append(html(cfg.javaHelp)).append("</p><p>")
                     .append(html(cfg.webHelp)).append("</p>");
         }
         send(ex, 200, page("摸鱼挖矿", b.toString()));
@@ -386,6 +390,11 @@ public final class WebServer implements AutoCloseable {
         try (OutputStream os = ex.getResponseBody()) {
             os.write(bytes);
         }
+    }
+
+    /** Opens in a new tab so the login code stays visible on this page. */
+    static String playButton(String playUrl) {
+        return playUrl.isEmpty() ? "" : "<p><a class=btn href=\"/play\" target=_blank rel=noopener>打开网页版，直接进服</a></p>";
     }
 
     static String html(String s) {
