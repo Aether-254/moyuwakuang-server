@@ -1,0 +1,4 @@
+# Restart after changing mode. Test balances are never imported into live mode.
+# live requires MoyuMine and its authenticated, active event sessions.
+mode: test
+max-amount: 2304

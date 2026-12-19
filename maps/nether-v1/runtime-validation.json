@@ -1,0 +1,22 @@
+{
+  "paper": "1.21.11 build 132",
+  "exit_code": 0,
+  "checks": [
+    "FRAME",
+    "ACTIVE_PORTAL",
+    "MID_BRIDGE",
+    "HIGH_BRIDGE",
+    "DEEP_BRIDGE",
+    "WEST_RETURN",
+    "EAST_RETURN",
+    "ROOF",
+    "LABELS",
+    "OVERWORLD_IGNITION",
+    "OUTBOUND_TRAVEL",
+    "RETURN_TRAVEL"
+  ],
+  "errors": [],
+  "nether_dimension": "D:\\moyuwakuang\\local\\nether-map-check\\world_nether\\DIM-1",
+  "log": "D:\\moyuwakuang\\local\\nether-map-check\\validation.log",
+  "method": "Copied mother map, inserted the Overworld schematic only in this isolated copy, ignited ordinary obsidian, observed two tagged pigs traverse opposite portals."
+}

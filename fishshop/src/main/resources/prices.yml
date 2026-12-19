@@ -1,0 +1,71 @@
+# Price is fish per individual item, with at most two decimal places.
+# In live mode sell also requires the MoyuMine ore tag to match ore-key.
+sell:
+  coal: {material: COAL, price: '0.01', ore-key: coal}
+  copper: {material: RAW_COPPER, price: '0.02', ore-key: copper}
+  iron: {material: RAW_IRON, price: '0.04', ore-key: iron}
+  lapis: {material: LAPIS_LAZULI, price: '0.06', ore-key: lapis}
+  redstone: {material: REDSTONE, price: '0.03', ore-key: redstone}
+  gold: {material: RAW_GOLD, price: '0.10', ore-key: gold}
+  emerald: {material: EMERALD, price: '0.30', ore-key: emerald}
+  diamond: {material: DIAMOND, price: '0.60', ore-key: diamond}
+  quartz: {material: QUARTZ, price: '0.03', ore-key: quartz}
+  ngold: {material: GOLD_NUGGET, price: '0.08', ore-key: ngold}
+  debris: {material: ANCIENT_DEBRIS, price: '2.00', ore-key: debris}
+shop:
+  stone_pickaxe: {material: STONE_PICKAXE, price: '0.10'}
+  iron_pickaxe: {material: IRON_PICKAXE, price: '0.50'}
+  diamond_pickaxe: {material: DIAMOND_PICKAXE, price: '2.00'}
+  netherite_pickaxe: {material: NETHERITE_PICKAXE, price: '5.00'}
+  iron_sword: {material: IRON_SWORD, price: '0.40'}
+  diamond_sword: {material: DIAMOND_SWORD, price: '1.20'}
+  iron_axe: {material: IRON_AXE, price: '0.60'}
+  diamond_axe: {material: DIAMOND_AXE, price: '1.50'}
+  iron_helmet: {material: IRON_HELMET, price: '0.30'}
+  iron_chestplate: {material: IRON_CHESTPLATE, price: '0.50'}
+  iron_leggings: {material: IRON_LEGGINGS, price: '0.40'}
+  iron_boots: {material: IRON_BOOTS, price: '0.30'}
+  diamond_helmet: {material: DIAMOND_HELMET, price: '0.90'}
+  diamond_chestplate: {material: DIAMOND_CHESTPLATE, price: '1.50'}
+  diamond_leggings: {material: DIAMOND_LEGGINGS, price: '1.20'}
+  diamond_boots: {material: DIAMOND_BOOTS, price: '0.90'}
+  bread: {material: BREAD, price: '0.02'}
+  steak: {material: COOKED_BEEF, price: '0.03'}
+  gcarrot: {material: GOLDEN_CARROT, price: '0.08'}
+  torch: {material: TORCH, price: '0.01'}
+  ladder: {material: LADDER, price: '0.01'}
+  cobblestone: {material: COBBLESTONE, price: '0.01'}
+  elytra: {material: ELYTRA, price: '1.50'}
+  rocket: {material: FIREWORK_ROCKET, price: '0.02', flight: 1}
+  pearl: {material: ENDER_PEARL, price: '0.10'}
+  shield: {material: SHIELD, price: '0.30'}
+  bow: {material: BOW, price: '0.30'}
+  crossbow: {material: CROSSBOW, price: '0.60'}
+  arrow: {material: ARROW, price: '0.01'}
+  golden_apple: {material: GOLDEN_APPLE, price: '0.30'}
+  totem: {material: TOTEM_OF_UNDYING, price: '2.50', limit: 1}
+  fire_resistance: {material: POTION, potion: FIRE_RESISTANCE, price: '0.35'}
+  healing: {material: POTION, potion: HEALING, price: '0.20'}
+  night_vision: {material: POTION, potion: NIGHT_VISION, price: '0.20'}
+  slow_falling: {material: POTION, potion: SLOW_FALLING, price: '0.20'}
+repair:
+  stone_pickaxe: {material: STONE_PICKAXE, price: '0.03'}
+  iron_pickaxe: {material: IRON_PICKAXE, price: '0.10'}
+  diamond_pickaxe: {material: DIAMOND_PICKAXE, price: '0.40'}
+  netherite_pickaxe: {material: NETHERITE_PICKAXE, price: '1.00'}
+  iron_sword: {material: IRON_SWORD, price: '0.08'}
+  diamond_sword: {material: DIAMOND_SWORD, price: '0.24'}
+  iron_axe: {material: IRON_AXE, price: '0.12'}
+  diamond_axe: {material: DIAMOND_AXE, price: '0.30'}
+  iron_helmet: {material: IRON_HELMET, price: '0.06'}
+  iron_chestplate: {material: IRON_CHESTPLATE, price: '0.10'}
+  iron_leggings: {material: IRON_LEGGINGS, price: '0.08'}
+  iron_boots: {material: IRON_BOOTS, price: '0.06'}
+  diamond_helmet: {material: DIAMOND_HELMET, price: '0.18'}
+  diamond_chestplate: {material: DIAMOND_CHESTPLATE, price: '0.30'}
+  diamond_leggings: {material: DIAMOND_LEGGINGS, price: '0.24'}
+  diamond_boots: {material: DIAMOND_BOOTS, price: '0.18'}
+  bow: {material: BOW, price: '0.06'}
+  crossbow: {material: CROSSBOW, price: '0.12'}
+  shield: {material: SHIELD, price: '0.06'}
+  elytra: {material: ELYTRA, price: '0.30'}

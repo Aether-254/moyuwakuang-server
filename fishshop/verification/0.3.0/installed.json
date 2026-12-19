@@ -1,0 +1,56 @@
+{
+  "version": "0.3.0",
+  "installed_at": "2026-11-08T19:23:25.900158+08:00",
+  "backup": "D:\\moyuwakuang\\local\\backups\\fishshop-before-0.3.0-20261108-191907",
+  "jar_sha256": "AC73E1E4A3933D2D7BBD5EBAADAA63625F0C6DD310E2B1EE99D52DF570D20A4F",
+  "prices_sha256": "482aa6a6de6026cd66c5396c87a8abb927680fb5de0b1a51a6ddbea9b7a3c472",
+  "existing_merchants_preserved": true,
+  "all_npc_positions_preserved": true,
+  "bindings": {
+    "fumo": {
+      "uuid": "1ffec8f0-3949-43ec-a8a5-4dfc1307802a",
+      "location": {
+        "world": "world",
+        "x": -49.22187341109871,
+        "y": 66.0,
+        "z": -21.344574168620166,
+        "yaw": 3.59021,
+        "pitch": 15.59979
+      },
+      "action": {
+        "action": "open_dialog",
+        "value": "fumo"
+      }
+    },
+    "shoukuang": {
+      "uuid": "734e68b5-9d83-44bc-8589-889664ff7793",
+      "location": {
+        "world": "world",
+        "x": 78.63531837209187,
+        "y": 65.0,
+        "z": 34.3054406946381,
+        "yaw": -179.5708,
+        "pitch": 5.9999886
+      },
+      "action": {
+        "action": "open_dialog",
+        "value": "shoukuang"
+      }
+    },
+    "maoxianjia": {
+      "uuid": "ae1be983-7ee4-48ba-a011-aacb3e67a255",
+      "location": {
+        "world": "world",
+        "x": 88.74409608342758,
+        "y": 65.0,
+        "z": -17.49101526678964,
+        "yaw": -35.32129,
+        "pitch": -1.0500023
+      },
+      "action": {
+        "action": "open_dialog",
+        "value": "maoxianjia"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+name: MoyuFishShopSmoke
+version: '1.0'
+main: it.abnt.moyu.fishshop.smoke.ShopSmoke
+api-version: '1.21'
+depend: [MoyuFishShop, FancyDialogs]
+commands:
+  shopqa:
+    description: Isolated forge menu screenshots

@@ -1,0 +1,27 @@
+name: MoyuMine
+version: '${version}'
+main: it.abnt.moyu.MoyuMine
+api-version: '1.21'
+softdepend: [MoyuFishShop]
+description: 摸鱼挖矿 — PVP mining event with a 🐟 prize pool
+libraries:
+  - org.xerial:sqlite-jdbc:3.54.1.0
+commands:
+  login:
+    description: 用网页上拿到的登录码登录
+    usage: /login <code>
+  cashout:
+    description: 见好就收，结算本局余额
+    aliases: [shoushou]
+    usage: /cashout [confirm]
+  shop:
+    description: 打开商店（出售区内）
+  sell:
+    description: 出售矿石（出售区内）
+    usage: /sell [all]
+  moyu:
+    description: 管理命令
+    permission: moyu.admin
+permissions:
+  moyu.admin:
+    default: op

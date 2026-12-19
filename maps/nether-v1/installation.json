@@ -1,0 +1,34 @@
+{
+  "installed_at": "2026-11-07 21:04:33 +0800",
+  "save": "D:\\moyuwakuang\\local\\minecraft-client\\versions\\1.21.11\\saves\\MoyuQuarry-PROD-v1",
+  "nether_dimension": "D:\\moyuwakuang\\local\\minecraft-client\\versions\\1.21.11\\saves\\MoyuQuarry-PROD-v1\\DIM-1",
+  "backup": "D:\\moyuwakuang\\local\\backups\\nether-before-v1-20261107-210433",
+  "installed_directories": [
+    "region",
+    "entities",
+    "poi"
+  ],
+  "preserved_nether_data": {
+    "data\\chunks.dat": "080c0d0f8efd493041eec144ca4516c4d86a7e0a1115bbe868312fddce7eb894",
+    "data\\raids.dat": "e6ebccb4f10ba0159827464ff1e58111fcce5242d56b4d119fd7d6f1e26b4a39",
+    "data\\world_border.dat": "cf53fb302a0e4e5695f3c8612419bd61f9284c305fdcc3c618e264298bfce0a2"
+  },
+  "saved_players_in_overworld": 2,
+  "schematic": "D:\\moyuwakuang\\local\\minecraft-client\\versions\\1.21.11\\schematics\\Moyu-GrandGate-Overworld-1.21.11.litematic",
+  "schematic_sha256": "cbad4b7342764bb8ca610f54b27e04a053df7926b3ae1984d7684dfa6d1da2a5",
+  "installed_files": {
+    "entities\\r.-1.0.mca": "9b52453c4baa203de5c8be010c72ec4b0163eb2c5786ab8771d9ca4750592186",
+    "entities\\r.0.-1.mca": "d9c0cc374bcb81392598867a2f0412e6a1f21b80193a248eb6988425c33b3c71",
+    "entities\\r.0.0.mca": "9f9268131dbb8a94cc499144fd5794f7a61be58e48c3a21fc749ffc1bb83ff42",
+    "poi\\r.-1.-1.mca": "5c18e1ad1c3e4f537189e903dba644a6a5a5f58c635b423bbbba144efb11fdb8",
+    "poi\\r.0.-1.mca": "ea70794760134590bb168e3c573871a9817d48fc5744dfea08e22c4da363c7c6",
+    "region\\r.-1.-1.mca": "095877440d0d8c50244fb1eb4b14c1b791d55caf82f7e32b6cb9038a4c804e41",
+    "region\\r.-1.0.mca": "656ed6d8bc3d480e3063f5d876abba0642e2488f661efa6fcda2c08d247c25dc",
+    "region\\r.0.-1.mca": "66277dc88dd476813adb2718635473d4840eb84431acc185ef456861cf7ae3a5",
+    "region\\r.0.0.mca": "d14e29caa9458aa7ce3bc416f27348f61d9332ada4ecbdf719e602d93dddc60e"
+  },
+  "overworld_writes": [],
+  "level_dat_writes": [],
+  "runtime_settings_writes": [],
+  "verification": "Installation digests matched. Real two-way travel was tested in an isolated Paper copy; the live player's first portal entry remains a user check."
+}

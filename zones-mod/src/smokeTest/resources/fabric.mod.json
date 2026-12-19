@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "moyu_zones_smoke",
+  "version": "1.0.0",
+  "name": "Moyu Zones isolated verification",
+  "environment": "client",
+  "entrypoints": { "client": ["it.abnt.moyu.zones.smoke.SmokeClient"] },
+  "depends": { "moyu_zones": "*", "axiom": "6.1.5" }
+}

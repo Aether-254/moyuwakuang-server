@@ -1,0 +1,23 @@
+{
+  "version": "0.3.2",
+  "unit_tests": 30,
+  "unit_failures": 0,
+  "unit_errors": 0,
+  "fabric": {
+    "passed": true,
+    "version": "0.3.2",
+    "checks": 213,
+    "remote": false
+  },
+  "paper": {
+    "passed": true,
+    "version": "0.3.2",
+    "checks": 213,
+    "remote": true
+  },
+  "packages": {
+    "server_sha256": "3622F328A283D8494DFB8F79054505ECD31A0B831B579635706C3670F6FFB0A3",
+    "client_sha256": "9144D3A58EC990BC3125631E19229358F0264758D95A2D012C0AC4D98C1E1419"
+  },
+  "production_installed": true
+}

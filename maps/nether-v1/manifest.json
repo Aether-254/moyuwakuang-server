@@ -1,0 +1,136 @@
+{
+  "name": "Moyu Nether Foundry / v1",
+  "minecraft": "1.21.11",
+  "data_version": 4671,
+  "bounds": {
+    "x": [
+      -96,
+      95
+    ],
+    "z": [
+      -48,
+      159
+    ],
+    "y": [
+      0,
+      255
+    ]
+  },
+  "chunks": 156,
+  "states": 44,
+  "labels": 8,
+  "portal_landing": [
+    0.5,
+    65,
+    3.5
+  ],
+  "tier_floors": [
+    56,
+    44,
+    32
+  ],
+  "ore_counts": {
+    "nether_quartz_ore": 104,
+    "nether_gold_ore": 72,
+    "ancient_debris": 6
+  },
+  "walkable_positions": 32201,
+  "routes": {
+    "upper_west": {
+      "feet": [
+        -39,
+        57,
+        52
+      ],
+      "walking_steps": 87
+    },
+    "middle_east": {
+      "feet": [
+        38,
+        45,
+        70
+      ],
+      "walking_steps": 148
+    },
+    "deep_west": {
+      "feet": [
+        -17,
+        33,
+        78
+      ],
+      "walking_steps": 199
+    },
+    "west_return": {
+      "feet": [
+        -76,
+        45,
+        103
+      ],
+      "walking_steps": 183
+    },
+    "east_return": {
+      "feet": [
+        76,
+        45,
+        103
+      ],
+      "walking_steps": 183
+    },
+    "upper_bridge": {
+      "feet": [
+        0,
+        57,
+        112
+      ],
+      "walking_steps": 228
+    },
+    "middle_bridge": {
+      "feet": [
+        0,
+        45,
+        86
+      ],
+      "walking_steps": 210
+    },
+    "lower_bridge": {
+      "feet": [
+        0,
+        33,
+        94
+      ],
+      "walking_steps": 244
+    }
+  },
+  "overworld_gate": {
+    "file": "Moyu-GrandGate-Overworld-1.21.11.litematic",
+    "sha256": "cbad4b7342764bb8ca610f54b27e04a053df7926b3ae1984d7684dfa6d1da2a5",
+    "version": 7,
+    "origin": [
+      -18,
+      62,
+      -50
+    ],
+    "size": [
+      37,
+      34,
+      23
+    ],
+    "rotation": "NONE",
+    "mirror": "NONE",
+    "front": "south (+Z)",
+    "portal_plane": {
+      "overworld": [
+        0,
+        65,
+        -40
+      ],
+      "nether": [
+        0,
+        65,
+        -5
+      ]
+    },
+    "non_air_blocks": 5758,
+    "independent_reader": "litemapy 0.11.0b0; all 28,934 cells compared"
+  }
+}

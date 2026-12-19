@@ -1,0 +1,12 @@
+name: MoyuZonesBridge
+version: '${version}'
+main: it.abnt.moyu.zonespaper.ZoneBridge
+api-version: '1.21.11'
+description: Server authority for the Moyu Zones Axiom tools on a Paper build server
+commands:
+  moyuzones:
+    description: Zone bridge status and save
+    permission: moyuzones.admin
+permissions:
+  moyuzones.admin:
+    default: op

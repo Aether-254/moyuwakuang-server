@@ -1,0 +1,135 @@
+{
+  "name": "Moyu Quarry / PROD v1",
+  "seed": 20261107,
+  "minecraft": "1.21.11",
+  "data_version": 4671,
+  "bounds": {
+    "x": [
+      -96,
+      127
+    ],
+    "z": [
+      -64,
+      175
+    ]
+  },
+  "chunks": 210,
+  "block_states": 68,
+  "labels": 15,
+  "ore_counts": {
+    "coal_ore": 96,
+    "copper_ore": 48,
+    "iron_ore": 88,
+    "redstone_ore": 28,
+    "lapis_ore": 20,
+    "gold_ore": 16,
+    "deepslate_diamond_ore": 8,
+    "deepslate_emerald_ore": 12,
+    "deepslate_gold_ore": 12
+  },
+  "routes": {
+    "spawn": {
+      "position": [
+        0,
+        65,
+        0
+      ],
+      "walking_steps_from_spawn": 0
+    },
+    "market": {
+      "position": [
+        36,
+        65,
+        0
+      ],
+      "walking_steps_from_spawn": 36
+    },
+    "upper": {
+      "position": [
+        0,
+        58,
+        45
+      ],
+      "walking_steps_from_spawn": 45
+    },
+    "middle_west": {
+      "position": [
+        -18,
+        46,
+        83
+      ],
+      "walking_steps_from_spawn": 141
+    },
+    "middle_east": {
+      "position": [
+        58,
+        46,
+        99
+      ],
+      "walking_steps_from_spawn": 211
+    },
+    "deep_north": {
+      "position": [
+        15,
+        34,
+        72
+      ],
+      "walking_steps_from_spawn": 225
+    },
+    "deep_south": {
+      "position": [
+        27,
+        34,
+        114
+      ],
+      "walking_steps_from_spawn": 259
+    },
+    "west_tunnel": {
+      "position": [
+        -58,
+        46,
+        74
+      ],
+      "walking_steps_from_spawn": 132
+    },
+    "east_tunnel": {
+      "position": [
+        89,
+        46,
+        112
+      ],
+      "walking_steps_from_spawn": 207
+    },
+    "overlook": {
+      "position": [
+        -60,
+        82,
+        8
+      ],
+      "walking_steps_from_spawn": 122
+    },
+    "accessible_ore_blocks": 328,
+    "reachable_standing_positions": 50930
+  },
+  "spawn": [
+    0.5,
+    65,
+    0.5
+  ],
+  "sell": [
+    40.5,
+    65,
+    0.5
+  ],
+  "limbo": [
+    0.5,
+    300,
+    0.5
+  ],
+  "safe_radius": 9,
+  "tier_floor_heights": [
+    57,
+    45,
+    33
+  ]
+}

@@ -1,0 +1,17 @@
+name: MoyuFishShop
+version: '${version}'
+main: it.abnt.moyu.fishshop.FishShop
+api-version: '1.21'
+softdepend: [FancyDialogs]
+description: Configurable console trades with an isolated editor test economy
+libraries:
+  - org.xerial:sqlite-jdbc:3.54.1.0
+commands:
+  fishshop:
+    description: Console trades and operator price editing
+    usage: /fishshop help
+permissions:
+  moyu.fishshop.modify:
+    default: op
+  moyu.fishshop.test:
+    default: op

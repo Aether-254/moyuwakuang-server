@@ -1,0 +1,23 @@
+{
+  "installed": true,
+  "verified_at": "2026-11-08T11:41:17+08:00",
+  "server": "127.0.0.1:25566",
+  "server_pid": 27676,
+  "fancy_dialogs": "1.4.0",
+  "fishshop": "0.1.0",
+  "mode": "test",
+  "live_provider": false,
+  "zones_client": "0.3.0",
+  "zones_bridge": "0.3.0",
+  "view_distance_all_dimensions": 32,
+  "simulation_distance_all_dimensions": 5,
+  "tunnel_ready_http": 200,
+  "port_25565_listening": false,
+  "qa_servers_stopped": true,
+  "unit_tests": 83,
+  "unit_failures": 0,
+  "paper_shop_checks": 22,
+  "backup": "D:/moyuwakuang/local/backups/editor-before-fishshop-20261108-114051",
+  "zones_before_and_after_sha256": "ADC144F800EE798B08C89A9B9DC804B359AB7DCC116593A362D775C0A2471BC3",
+  "boundary": "Real OAuth and real payout were not exercised. Paper integration exercised the actual FancyDialogs console action; no manual GUI click verification."
+}

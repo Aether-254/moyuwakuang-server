@@ -1,0 +1,129 @@
+{
+  "minecraft": "1.21.11",
+  "data_version": 4671,
+  "format": "Litematica v7 subversion 1",
+  "buildings": [
+    {
+      "name": "矿港收矿所",
+      "file": "Moyu-OreBuyback-Hut-1.21.11.litematic",
+      "sha256": "e740ed912b1a3bf01aece74d27720130362836fa7c96d27b76f0f660830085b1",
+      "origin": [
+        35,
+        63,
+        -4
+      ],
+      "size_xyz": [
+        11,
+        13,
+        11
+      ],
+      "bounds": {
+        "min": [
+          35,
+          63,
+          -4
+        ],
+        "max": [
+          45,
+          75,
+          6
+        ]
+      },
+      "rotation": "NONE",
+      "mirror": "NONE",
+      "front": "south (+Z)",
+      "subregion_origin": [
+        0,
+        0,
+        0
+      ],
+      "floor_block_y": 64,
+      "standing_feet_y": 65,
+      "npc_position": [
+        40.5,
+        65,
+        1.5
+      ],
+      "npc_yaw": 0,
+      "npc_pitch": 0,
+      "non_air_blocks": 558,
+      "all_cells_independently_compared": 1573,
+      "states_checked_in_client_assets": 27,
+      "reachable_floor_positions": 76,
+      "entities": 0,
+      "block_entity_payloads": 0,
+      "npc_included": false,
+      "roof_start_local_y": 6,
+      "placement_check": {
+        "above_ground_existing_blocks": 0,
+        "ground_materials": {
+          "minecraft:calcite": 39,
+          "minecraft:smooth_stone": 77,
+          "minecraft:cyan_glazed_terracotta": 5
+        },
+        "snapshot_only": true,
+        "live_world_written": false
+      }
+    },
+    {
+      "name": "远行者补给屋",
+      "file": "Moyu-Adventurer-Hut-1.21.11.litematic",
+      "sha256": "805df0495f186ed1139e59debc3eb0602868ebe9adaebbebfe5e30c33cef43f5",
+      "origin": [
+        84,
+        63,
+        -27
+      ],
+      "size_xyz": [
+        15,
+        17,
+        19
+      ],
+      "bounds": {
+        "min": [
+          84,
+          63,
+          -27
+        ],
+        "max": [
+          98,
+          79,
+          -9
+        ]
+      },
+      "rotation": "NONE",
+      "mirror": "NONE",
+      "front": "south (+Z)",
+      "subregion_origin": [
+        0,
+        0,
+        0
+      ],
+      "floor_block_y": 64,
+      "standing_feet_y": 65,
+      "npc_position": [
+        94.5,
+        65,
+        -19.5
+      ],
+      "npc_yaw": 0,
+      "npc_pitch": 0,
+      "non_air_blocks": 1188,
+      "all_cells_independently_compared": 4845,
+      "states_checked_in_client_assets": 40,
+      "reachable_floor_positions": 205,
+      "entities": 0,
+      "block_entity_payloads": 0,
+      "npc_included": false,
+      "roof_start_local_y": 7,
+      "placement_check": {
+        "above_ground_existing_blocks": 0,
+        "ground_materials": {
+          "minecraft:grass_block": 285
+        },
+        "snapshot_only": true,
+        "live_world_written": false
+      }
+    }
+  ]
+}

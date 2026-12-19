@@ -1,0 +1,6 @@
+# Merge these entries into MoyuMine config.yml when deploying this world.
+locations:
+  spawn: { world: world, x: 0.5, y: 65, z: 0.5, yaw: 0 }
+  sell:  { world: world, x: 40.5, y: 65, z: 0.5 }
+  limbo: { world: world, x: 0.5, y: 300, z: 0.5 }
+safe-zone-radius: 9

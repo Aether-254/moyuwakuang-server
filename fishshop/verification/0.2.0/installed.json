@@ -1,0 +1,77 @@
+{
+  "verified_at": "2026-11-08T08:59:17.693905+00:00",
+  "server": "D:\\moyuwakuang\\build-server",
+  "backup": "D:\\moyuwakuang\\local\\backups\\fishshop-before-0.2.0-20261108-164740",
+  "jar_sha256": "62d093eb314b531cd35e99cb749a655d19d3cc1023f9c862054db9f530bb2d71",
+  "previous_price_fields_preserved": true,
+  "shop_count": 35,
+  "repair_count": 20,
+  "zone_sha256": "9b938a3dc34aba88337269556728f696cb1dc88e7b2064a53cd9911b7befb8c5",
+  "zone_backup_match": true,
+  "npcs": [
+    {
+      "npc": "restaurant",
+      "id": "35ddec60-5bc5-4c02-97f1-9bdefc5f980b",
+      "dialog": "restaurant",
+      "actions": 1,
+      "location_preserved": true,
+      "runtime": "---------------------  Actions  ---------------------\n\n 1. open_dialog: restaurant\n\n-------------  Showing total of 1 entries  -------------"
+    },
+    {
+      "npc": "tiejiang",
+      "id": "044a2693-4aca-43fa-a51a-c1a7177ae477",
+      "dialog": "tiejiang",
+      "actions": 1,
+      "location_preserved": true,
+      "runtime": "---------------------  Actions  ---------------------\n\n 1. open_dialog: tiejiang\n\n-------------  Showing total of 1 entries  -------------"
+    },
+    {
+      "npc": "tadiao",
+      "id": "ad77f724-720b-45f0-afd0-3520be37f38b",
+      "dialog": "tadiao",
+      "actions": 1,
+      "location_preserved": true,
+      "runtime": "---------------------  Actions  ---------------------\n\n 1. open_dialog: tadiao\n\n-------------  Showing total of 1 entries  -------------"
+    },
+    {
+      "npc": "kuanggong",
+      "id": "690f924b-2b7f-4d5a-b920-e3060f538f63",
+      "dialog": "kuanggong",
+      "actions": 1,
+      "location_preserved": true,
+      "runtime": "---------------------  Actions  ---------------------\n\n 1. open_dialog: kuanggong\n\n-------------  Showing total of 1 entries  -------------"
+    },
+    {
+      "npc": "gongjiang",
+      "id": "de4bea3d-d363-481f-bc15-04dabb5a101f",
+      "dialog": "gongjiang",
+      "actions": 1,
+      "location_preserved": true,
+      "runtime": "---------------------  Actions  ---------------------\n\n 1. open_dialog: gongjiang\n\n-------------  Showing total of 1 entries  -------------"
+    },
+    {
+      "npc": "feixing",
+      "id": "80bb42cb-218a-47b8-8506-a8df90593d0c",
+      "dialog": "feixing",
+      "actions": 1,
+      "location_preserved": true,
+      "runtime": "---------------------  Actions  ---------------------\n\n 1. open_dialog: feixing\n\n-------------  Showing total of 1 entries  -------------"
+    }
+  ],
+  "unplaced_npcs": [
+    "maoxianjia"
+  ],
+  "dialog_sha256": {
+    "tadiao": "4e75dc0c2eb9f8d9eab372ecd04e50aee3e9aa90b461b439c6d84bd31c825bcb",
+    "restaurant": "0ce43376cc2be94e33f9e8a1caebcb08fb85d7fb06452c616a43d0ac74ae6ebe",
+    "kuanggong": "6fee8f0680b37edd8659d296d899ab2bd97fcf930152ad2709615aea3b6071ed",
+    "tiejiang": "53bb5377d44e616da0adf182a69da0ec5dc4e728accb8df2af82f743899cc6d8",
+    "maoxianjia": "c99adaf2172a0d879ecf5a11f86d2b45b27d1c7b4fb808c285aff3a68bb042d0",
+    "gongjiang": "488de487c9581efdf18facb82a8f79c968e99ed6a7766674dde303b73f9b6b7e",
+    "feixing": "961ca0043e9a270f53ff49f5ba8cbb12c2274540d1c52b3c61d2918592af01b8",
+    "gongjiang_repair": "0e2e6439931721e524c17bf2b78c39c3a9d69f5cb7f8e134fa7fa791dfccdd9b"
+  },
+  "runtime_status": "[测试鱼币] MoyuFishShop 0.2.0; mode=test; live-provider=false\nworld: view-distance=32, simulation-distance=5\nworld_nether: view-distance=32, simulation-distance=5\nworld_the_end: view-distance=32, simulation-distance=5",
+  "cloudflare": "tunnel stopped at user request; unified launcher now starts Minecraft only",
+  "frp": "User-managed, not modified or externally verified"
+}

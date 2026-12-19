@@ -1,0 +1,21 @@
+{
+  "installed": true,
+  "verified_at": "2026-11-08T12:29:56+08:00",
+  "client_version": "0.3.1",
+  "bridge_version": "0.3.1",
+  "server_port": 25566,
+  "server_pid": 8096,
+  "unit_tests": 23,
+  "unit_failures": 0,
+  "reproduced_original_rejection": true,
+  "selected_cells": 4999176,
+  "changed_cells_with_one_existing_label": 4999175,
+  "paper_upload_prepare_sync_ms": 15496,
+  "verified": ["exact irregular mask", "existing labels preserved", "single undo", "single redo", "single Y", "cancel upload", "cancel preparation", "selection snapshot isolation", "5000000-cell box"],
+  "backup": "D:/moyuwakuang/local/backups/moyu-zones-before-0.3.1-20261108-122929",
+  "metadata_unchanged": true,
+  "metadata_sha256": "ADC144F800EE798B08C89A9B9DC804B359AB7DCC116593A362D775C0A2471BC3",
+  "port_25565_listening": false,
+  "qa_stopped": true,
+  "cloudflared_ready_http": 200
+}

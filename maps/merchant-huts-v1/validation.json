@@ -1,0 +1,58 @@
+{
+  "verified_at_utc": "2026-11-08T10:07:24.248136+00:00",
+  "world_blocks_written": 0,
+  "independent_reader": "litemapy 0.11.0b0",
+  "cells_compared": 6418,
+  "placement_files": [
+    {
+      "file": "Moyu-OreBuyback-Hut-1.21.11.litematic",
+      "client_copy": "D:\\moyuwakuang\\local\\minecraft-client\\versions\\1.21.11\\schematics\\Moyu-OreBuyback-Hut-1.21.11.litematic",
+      "sha256": "e740ed912b1a3bf01aece74d27720130362836fa7c96d27b76f0f660830085b1",
+      "latest_saved_world_check": {
+        "above_ground_existing_blocks": 0,
+        "ground_materials": {
+          "minecraft:calcite": 39,
+          "minecraft:smooth_stone": 77,
+          "minecraft:cyan_glazed_terracotta": 5
+        },
+        "snapshot_only": true,
+        "live_world_written": false
+      },
+      "origin": [
+        35,
+        63,
+        -4
+      ],
+      "npc_position": [
+        40.5,
+        65,
+        1.5
+      ]
+    },
+    {
+      "file": "Moyu-Adventurer-Hut-1.21.11.litematic",
+      "client_copy": "D:\\moyuwakuang\\local\\minecraft-client\\versions\\1.21.11\\schematics\\Moyu-Adventurer-Hut-1.21.11.litematic",
+      "sha256": "805df0495f186ed1139e59debc3eb0602868ebe9adaebbebfe5e30c33cef43f5",
+      "latest_saved_world_check": {
+        "above_ground_existing_blocks": 0,
+        "ground_materials": {
+          "minecraft:grass_block": 285
+        },
+        "snapshot_only": true,
+        "live_world_written": false
+      },
+      "origin": [
+        84,
+        63,
+        -27
+      ],
+      "npc_position": [
+        94.5,
+        65,
+        -19.5
+      ]
+    }
+  ],
+  "runtime_paste_tested": false,
+  "preview": "Vanilla model and texture offline rendering"
+}

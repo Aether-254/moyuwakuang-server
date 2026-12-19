@@ -1,0 +1,38 @@
+# Test defaults. Levels refer to the TARGET level. Failed attempts also pay the full cost.
+# Failures belong to the item, shared by all enchantments. Normal durability repair is separate.
+failure-counting: cumulative
+downgrade-from: 3
+break-after-failures: 5
+repair:
+  successes-required: 3
+  chance: 0.60
+  fish: '0.20'
+  materials: {LAPIS_LAZULI: 2}
+levels:
+  '1': {chance: 0.90, fish: '0.10', materials: {LAPIS_LAZULI: 1}}
+  '2': {chance: 0.75, fish: '0.20', materials: {LAPIS_LAZULI: 2}}
+  '3': {chance: 0.60, fish: '0.40', materials: {LAPIS_LAZULI: 3}}
+  '4': {chance: 0.45, fish: '0.80', materials: {LAPIS_LAZULI: 4}}
+  '5': {chance: 0.30, fish: '1.60', materials: {LAPIS_LAZULI: 5}}
+enchantments:
+  efficiency: {label: '效率', max-level: 5}
+  unbreaking: {label: '耐久', max-level: 3}
+  fortune: {label: '时运', max-level: 3}
+  silk_touch: {label: '精准采集', max-level: 1}
+  sharpness: {label: '锋利', max-level: 5}
+  looting: {label: '抢夺', max-level: 3}
+  fire_aspect: {label: '火焰附加', max-level: 2}
+  knockback: {label: '击退', max-level: 2}
+  protection: {label: '保护', max-level: 4}
+  feather_falling: {label: '摔落保护', max-level: 4}
+  respiration: {label: '水下呼吸', max-level: 3}
+  aqua_affinity: {label: '水下速掘', max-level: 1}
+  depth_strider: {label: '深海探索者', max-level: 3}
+  thorns: {label: '荆棘', max-level: 3}
+  power: {label: '力量', max-level: 5}
+  punch: {label: '冲击', max-level: 2}
+  flame: {label: '火矢', max-level: 1}
+  infinity: {label: '无限', max-level: 1}
+  quick_charge: {label: '快速装填', max-level: 3}
+  piercing: {label: '穿透', max-level: 4}
+  multishot: {label: '多重射击', max-level: 1}

@@ -1,0 +1,34 @@
+.gradle/
+**/build/
+.idea/
+*.iml
+*.db
+*.db-shm
+*.db-wal
+.env
+server/
+local/
+test-server/
+
+# secrets
+*.env
+api-keys.env
+.dev.vars
+
+# server runtime dirs and world saves (archived separately as a zip)
+build-server/
+event-server/
+exports/
+maps/**/world*/
+maps/**/*.zip
+**/run-*/
+*.mca
+level.dat
+level.dat_old
+
+# build output and runtime files
+*.class
+*.log
+*.pid
+__pycache__/
+*.pyc

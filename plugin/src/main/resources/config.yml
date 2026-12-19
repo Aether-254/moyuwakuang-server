@@ -1,0 +1,165 @@
+# 摸鱼挖矿 — every amount is written as a string with at most two decimals, e.g. "0.05".
+
+event:
+  # Goes into every payout number (mc-<id>-<ldId>). Use a NEW id for each event, never reuse one.
+  id: "round1"
+  # "unlimited" (default): no prize pool. Ore sales are never capped and the market never closes;
+  # the red-envelope key's daily limit is then the ONLY cap on total payouts, so set one on hb.lafi.sh.
+  # Or an amount like "50.00" for a fixed pool reserved at sale time. Only read on the very first start.
+  pool: "unlimited"
+  # A number of minutes, or "unlimited" (public test: no per-player clock, only the deadline ends rounds).
+  minutes-per-player: 30
+  # REQUIRED hard deadline (ISO-8601 with offset). At this moment every balance is paid out,
+  # online or paused, and unclaimed ground coins go back to the pool. The plugin will not start without it.
+  deadline: "2026-12-31T22:00:00+08:00"
+  # Multiplies ore prices only (not the shop). 1.0 = the table below. Tune after a test round.
+  ore-price-multiplier: 1.0
+  death-drop-percent: 15
+  # Optional minimum LINUX DO trust level; 0 imposes no additional level restriction.
+  min-trust-level: 0
+  # Your own LINUX DO numeric id. The API cannot pay the key owner, so this account is refused.
+  owner-ld-id: ""
+  # LINUX DO numeric ids (or "user:<LINUX DO username>" until the id is known) that become OP after /login (staff only: creative, no round, no prize).
+  # ops.json is wiped on every start; OP is never granted by Minecraft name, which offline mode cannot prove.
+  admins: []
+
+locations:
+  spawn: { world: world, x: 0.5, y: 64, z: 0.5, yaw: 0 }
+  sell:  { world: world, x: 40.5, y: 64, z: 0.5 }
+  # Where players wait until they type /login <code>. Should be a sealed box.
+  limbo: { world: world, x: 0.5, y: 300, z: 0.5 }
+
+safe-zone-radius: 20
+protection:
+  spawn-seconds: 10
+  spawn-break-distance: 15
+  portal-seconds: 5
+combat-tag-seconds: 10
+cashout-stand-seconds: 5
+
+# Each ore block drops exactly ONE tagged item, sold at this price.
+# regen: seconds range before the block grows back.
+ores:
+  coal:     { blocks: [COAL_ORE, DEEPSLATE_COAL_ORE],         item: COAL,          name: "煤",       price: "0.01", regen: [60, 180] }
+  copper:   { blocks: [COPPER_ORE, DEEPSLATE_COPPER_ORE],     item: RAW_COPPER,    name: "铜",       price: "0.02", regen: [60, 180] }
+  iron:     { blocks: [IRON_ORE, DEEPSLATE_IRON_ORE],         item: RAW_IRON,      name: "铁",       price: "0.04", regen: [90, 240] }
+  lapis:    { blocks: [LAPIS_ORE, DEEPSLATE_LAPIS_ORE],       item: LAPIS_LAZULI,  name: "青金石",   price: "0.06", regen: [120, 300] }
+  redstone: { blocks: [REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE], item: REDSTONE,      name: "红石",     price: "0.03", regen: [90, 240] }
+  gold:     { blocks: [GOLD_ORE, DEEPSLATE_GOLD_ORE],         item: RAW_GOLD,      name: "金",       price: "0.10", regen: [180, 420] }
+  emerald:  { blocks: [EMERALD_ORE, DEEPSLATE_EMERALD_ORE],   item: EMERALD,       name: "绿宝石",   price: "0.30", regen: [300, 600] }
+  diamond:  { blocks: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE],   item: DIAMOND,       name: "钻石",     price: "0.60", regen: [300, 600] }
+  quartz:   { blocks: [NETHER_QUARTZ_ORE],                    item: QUARTZ,        name: "下界石英", price: "0.03", regen: [90, 240] }
+  ngold:    { blocks: [NETHER_GOLD_ORE],                      item: GOLD_NUGGET,   name: "下界金",   price: "0.08", regen: [120, 300] }
+  debris:   { blocks: [ANCIENT_DEBRIS],                       item: ANCIENT_DEBRIS, name: "远古残骸", price: "2.00", regen: [600, 600] }
+
+# Shop. items: MATERIAL or MATERIAL:amount. limit = max purchases per round (only totem uses it).
+shop:
+  iron_pickaxe:    { name: "铁镐",       price: "0.50", items: [IRON_PICKAXE] }
+  diamond_pickaxe: { name: "钻石镐",     price: "2.00", items: [DIAMOND_PICKAXE] }
+  iron_sword:      { name: "铁剑",       price: "0.40", items: [IRON_SWORD] }
+  diamond_sword:   { name: "钻石剑",     price: "1.20", items: [DIAMOND_SWORD] }
+  iron_armor:      { name: "铁甲一套",   price: "1.00", items: [IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS] }
+  diamond_armor:   { name: "钻石甲一套", price: "3.00", items: [DIAMOND_HELMET, DIAMOND_CHESTPLATE, DIAMOND_LEGGINGS, DIAMOND_BOOTS] }
+  steak:           { name: "熟牛排",     price: "0.03", items: [COOKED_BEEF] }
+  torches:         { name: "火把 x16",   price: "0.01", items: ["TORCH:16"] }
+  elytra:          { name: "鞘翅",       price: "1.50", items: [ELYTRA] }
+  rockets:         { name: "烟花火箭 x4", price: "0.08", items: ["FIREWORK_ROCKET:4"] }
+  pearl:           { name: "末影珍珠",   price: "0.10", items: [ENDER_PEARL] }
+  shield:          { name: "盾牌",       price: "0.30", items: [SHIELD] }
+  bow:             { name: "弓",         price: "0.30", items: [BOW] }
+  arrows:          { name: "箭 x16",     price: "0.16", items: ["ARROW:16"] }
+  golden_apple:    { name: "金苹果",     price: "0.30", items: [GOLDEN_APPLE] }
+  totem:           { name: "不死图腾",   price: "2.50", items: [TOTEM_OF_UNDYING], limit: 1 }
+
+# Free starter kit, given on first entry and on every respawn. Kit items vanish on death and cannot be dropped.
+kit: [STONE_PICKAXE, LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_LEGGINGS, LEATHER_BOOTS, "BREAD:3", "TORCH:16"]
+
+web:
+  bind: "0.0.0.0"
+  port: 8765
+  # Public base URL that cloudflared exposes, used for the OAuth redirect (<public-url>/callback).
+  public-url: "https://mine.example.com"
+  code-minutes: 10
+  # Shown on the code page. Plain text.
+  java-help: "Java 版 1.21.11：填写你的服务器地址"
+  web-help: "网页版：填写你的网页客户端入口"
+  linuxdo:
+    client-id: ""
+    # Leave empty and set env LINUXDO_CLIENT_SECRET instead.
+    client-secret: ""
+    authorize-url: "https://connect.linux.do/oauth2/authorize"
+    token-url: "https://connect.linux.do/oauth2/token"
+    user-url: "https://connect.linux.do/api/user"
+
+hb:
+  base-url: "https://hb.lafi.sh/api/open"
+  # Leave empty and set env HB_API_KEY instead. Set the key's daily limit to the pool size on the site.
+  api-key: ""
+  # Rehearsal: send every payout with dryRun=true. The API checks recipient and amount, no money moves.
+  # Orders end as "dry_run". Turn OFF (and use a new event.id) for the real event.
+  dry-run: false
+
+# Zones painted with the Moyu Zones Fabric mod (zones-mod/). The mod saves <world>/moyu/zones.dat;
+# ship that file inside the main world folder. Without it zones are off and every block is breakable.
+#   env (unmarked)       can't break, can't build
+#   breakable_and_reset  can break/build; put back to the snapshot on every refresh (e.g. tunnel air)
+#   breakable            can break/build; never restored
+#   ores deep / shallow  rebuilt as deepslate/stone + fresh ores on every refresh
+zones:
+  enabled: true
+  file: "moyu/zones.dat"
+  refresh-seconds: 300
+  warn-seconds: 30
+  # Blocks rewritten per tick during a refresh. Lower it if the server lags while refreshing.
+  blocks-per-tick: 12000
+  # Blocks this close to a player are left alone during a refresh, so nobody is buried.
+  pocket-radius: 2
+  # Per dimension (world key). Each has a shallow and a deep layer:
+  #   fill: base blocks with weights, laid out in patches about `patch-size` blocks across
+  #   ores: veins. per-section = vein attempts per 16x16x16 section (0.3 = ~30% of sections), vein = ~blocks per vein
+  #   lava-lakes: solid lava ellipsoids; only placed where the lake and a 1-block shell are all ore zone,
+  #               so a lake never touches env, tunnel air or breakable areas
+  #   transition: blocks on each side of a shallow/deep boundary that blend (50/50 at the boundary,
+  #               fading out). Ores take the twin that matches the final side (iron <-> deepslate iron).
+  # Ore defaults roughly follow vanilla densities; tune after a test round. Sellable ore blocks must
+  # also be in the `ores:` price table above (shroomlight is decoration, not for sale).
+  dimensions:
+    "minecraft:overworld":
+      transition: 4
+      patch-size: 6
+      shallow:
+        fill: { STONE: 1 }
+        ores:
+          coal:       { block: COAL_ORE,     per-section: 1.1,  vein: 17 }
+          copper:     { block: COPPER_ORE,   per-section: 2.4,  vein: 10 }
+          iron:       { block: IRON_ORE,     per-section: 1.2,  vein: 9 }
+          iron_small: { block: IRON_ORE,     per-section: 1.2,  vein: 4 }
+          lapis:      { block: LAPIS_ORE,    per-section: 0.2,  vein: 7 }
+          gold:       { block: GOLD_ORE,     per-section: 0.1,  vein: 9 }
+          emerald:    { block: EMERALD_ORE,  per-section: 0.05, vein: 3 }
+        lava-lakes: { per-section: 0, radius: [2, 3] }
+      deep:
+        fill: { DEEPSLATE: 1 }
+        ores:
+          iron:       { block: DEEPSLATE_IRON_ORE,     per-section: 0.35, vein: 9 }
+          iron_small: { block: DEEPSLATE_IRON_ORE,     per-section: 1.2,  vein: 4 }
+          gold:       { block: DEEPSLATE_GOLD_ORE,     per-section: 0.9,  vein: 9 }
+          redstone:   { block: DEEPSLATE_REDSTONE_ORE, per-section: 1.8,  vein: 8 }
+          lapis:      { block: DEEPSLATE_LAPIS_ORE,    per-section: 0.75, vein: 7 }
+          diamond:    { block: DEEPSLATE_DIAMOND_ORE,  per-section: 0.75, vein: 4 }
+        lava-lakes: { per-section: 0, radius: [2, 3] }
+    "minecraft:the_nether":
+      transition: 3
+      patch-size: 5
+      shallow:
+        fill: { BASALT: 55, BLACKSTONE: 45 }
+        ores:
+          shroomlight: { block: SHROOMLIGHT,      per-section: 0.6, vein: 3 }
+          quartz:      { block: NETHER_QUARTZ_ORE, per-section: 4.0, vein: 14 }
+          gold:        { block: NETHER_GOLD_ORE,   per-section: 2.5, vein: 10 }
+        lava-lakes: { per-section: 0.12, radius: [2, 4] }
+      deep:
+        fill: { POLISHED_BASALT: 45, SOUL_SOIL: 30, BLACKSTONE: 25 }
+        ores:
+          debris:      { block: ANCIENT_DEBRIS, per-section: 0.25, vein: 2 }
+        lava-lakes: { per-section: 0.2, radius: [2, 4] }

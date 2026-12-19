@@ -1,0 +1,16 @@
+{
+  "generated_chunks": 210,
+  "total_saved_chunks": 1640,
+  "ore_blocks": 328,
+  "saved_labels": 15,
+  "fish_text_survived_java_roundtrip": true,
+  "matching_files": 16,
+  "creative": true,
+  "commands": true,
+  "client_save": "D:\\moyuwakuang\\local\\minecraft-client\\versions\\1.21.11\\saves\\MoyuQuarry-PROD-v1",
+  "server_world": "D:\\moyuwakuang\\maps\\prod-v1\\world",
+  "server_zip": "D:\\moyuwakuang\\maps\\prod-v1\\MoyuQuarry-PROD-v1-server.zip",
+  "edit_zip": "D:\\moyuwakuang\\maps\\prod-v1\\MoyuQuarry-PROD-v1-edit.zip",
+  "server_sha256": "f1cb6589ac5ccd6e37b8de9076dd39116e9446a6647b5530b9a3fa9eface113c",
+  "edit_sha256": "1d28c1628cd822ee57c199c2c4a2b9b775cfbb240ff74af86c6eb6f010831e86"
+}

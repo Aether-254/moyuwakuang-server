@@ -1,0 +1,76 @@
+# Dialog JSON is generated from this file and the active prices.yml on startup/reload/modify.
+merchants:
+  shoukuang:
+    title: '<gold>矿物收购</gold>'
+    description: '见好就收，把带回来的矿物换成鱼币。'
+    selling: true
+    items: []
+  fumo:
+    title: '<light_purple>附魔工坊</light_purple>'
+    description: '消耗材料和鱼币尝试提升附魔。破损后可打造修复，重复破损没有额外惩罚。'
+    enchanting: true
+    items: []
+  tadiao:
+    title: '<dark_purple>神秘商人</dark_purple>'
+    description: '带着这些下矿，也许你能把运气留到最后。图腾每局限购 1 个。'
+    items:
+      - {item: totem, label: '不死图腾', amount: 1}
+      - {item: golden_apple, label: '金苹果', amount: 1}
+      - {item: fire_resistance, label: '抗火药水（3:00）', amount: 1}
+      - {item: healing, label: '治疗药水 I', amount: 1}
+      - {item: night_vision, label: '夜视药水（3:00）', amount: 1}
+  restaurant:
+    title: '<gold>餐馆</gold>'
+    description: '吃饱再下矿。'
+    items:
+      - {item: bread, label: '面包', amount: 8}
+      - {item: steak, label: '牛排', amount: 8}
+      - {item: gcarrot, label: '金胡萝卜', amount: 8}
+  kuanggong:
+    title: '<yellow>矿工</yellow>'
+    description: '挑一把趁手的镐。所有工具均无附魔。'
+    items:
+      - {item: stone_pickaxe, label: '石镐', amount: 1}
+      - {item: iron_pickaxe, label: '铁镐', amount: 1}
+      - {item: diamond_pickaxe, label: '钻石镐', amount: 1}
+      - {item: netherite_pickaxe, label: '下界合金镐', amount: 1}
+  tiejiang:
+    title: '<gray>铁匠</gray>'
+    description: '护甲按件购买。武器和护甲均无附魔。'
+    items:
+      - {item: iron_sword, label: '铁剑', amount: 1}
+      - {item: diamond_sword, label: '钻石剑', amount: 1}
+      - {item: iron_axe, label: '铁斧', amount: 1}
+      - {item: diamond_axe, label: '钻石斧', amount: 1}
+      - {item: iron_helmet, label: '铁头盔', amount: 1}
+      - {item: diamond_helmet, label: '钻石头盔', amount: 1}
+      - {item: iron_chestplate, label: '铁胸甲', amount: 1}
+      - {item: diamond_chestplate, label: '钻石胸甲', amount: 1}
+      - {item: iron_leggings, label: '铁护腿', amount: 1}
+      - {item: diamond_leggings, label: '钻石护腿', amount: 1}
+      - {item: iron_boots, label: '铁靴子', amount: 1}
+      - {item: diamond_boots, label: '钻石靴子', amount: 1}
+  maoxianjia:
+    title: '<green>冒险家</green>'
+    description: '照亮矿洞，给自己留一条路。'
+    items:
+      - {item: torch, label: '火把', amount: 16}
+      - {item: pearl, label: '末影珍珠', amount: 1}
+      - {item: ladder, label: '梯子', amount: 16}
+      - {item: cobblestone, label: '圆石', amount: 16}
+  gongjiang:
+    title: '<aqua>工匠</aqua>'
+    description: '远程武器、防具与装备修理。'
+    repair: true
+    items:
+      - {item: bow, label: '弓', amount: 1}
+      - {item: crossbow, label: '弩', amount: 1}
+      - {item: arrow, label: '箭', amount: 16}
+      - {item: shield, label: '盾牌', amount: 1}
+  feixing:
+    title: '<light_purple>飞行商人</light_purple>'
+    description: '鞘翅配合无爆炸烟花使用，飞行时长 1。'
+    items:
+      - {item: elytra, label: '鞘翅', amount: 1}
+      - {item: rocket, label: '烟花火箭', amount: 16}
+      - {item: slow_falling, label: '缓降药水（1:30）', amount: 1}

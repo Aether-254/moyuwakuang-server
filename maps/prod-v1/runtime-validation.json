@@ -1,0 +1,17 @@
+{
+  "paper": "1.21.11 build 132",
+  "exit_code": 0,
+  "probes_passed": [
+    "SPAWN",
+    "SELL",
+    "LOWER_BRIDGE",
+    "UPPER_BRIDGE",
+    "LOBBY",
+    "WATER",
+    "CRANE_CHAIN",
+    "ALL_15_LABELS"
+  ],
+  "errors": [],
+  "normalized_world": "D:\\moyuwakuang\\local\\prod-map-check\\world",
+  "log": "D:\\moyuwakuang\\local\\prod-map-check\\validation.log"
+}

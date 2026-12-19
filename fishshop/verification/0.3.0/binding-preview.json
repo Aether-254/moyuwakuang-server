@@ -1,0 +1,22 @@
+{
+  "npc_ids": {
+    "fumo": "1ffec8f0-3949-43ec-a8a5-4dfc1307802a",
+    "maoxianjia": "ae1be983-7ee4-48ba-a011-aacb3e67a255",
+    "shoukuang": "734e68b5-9d83-44bc-8589-889664ff7793"
+  },
+  "binding_commands": [
+    "npc action 1ffec8f0-3949-43ec-a8a5-4dfc1307802a RIGHT_CLICK add open_dialog fumo",
+    "npc action ae1be983-7ee4-48ba-a011-aacb3e67a255 RIGHT_CLICK add open_dialog maoxianjia",
+    "npc action 734e68b5-9d83-44bc-8589-889664ff7793 RIGHT_CLICK add open_dialog shoukuang"
+  ],
+  "prices_untouched_sha256": "482aa6a6de6026cd66c5396c87a8abb927680fb5de0b1a51a6ddbea9b7a3c472",
+  "existing_merchants_preserved": [
+    "feixing",
+    "gongjiang",
+    "kuanggong",
+    "maoxianjia",
+    "restaurant",
+    "tadiao",
+    "tiejiang"
+  ]
+}

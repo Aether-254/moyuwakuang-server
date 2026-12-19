@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "moyu_zones",
+  "version": "${version}",
+  "name": "Moyu Zones",
+  "description": "Axiom-integrated zone marking tools, single-Y slicing and acknowledged multiplayer edits for Moyu maps.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["it.abnt.moyu.zones.MoyuZones"],
+    "client": ["it.abnt.moyu.zones.client.MoyuZonesClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "1.21.11",
+    "fabric-api": "*"
+  }
+}
