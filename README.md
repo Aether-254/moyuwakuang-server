@@ -1,12 +1,19 @@
 # 摸鱼挖矿 / moyuwakuang
 
-想自己开服，请看[自行开服说明](docs/SELF_HOSTING.md)，存档和插件在 Releases 页面。
+[LINUX DO](https://linux.do/) 社区玩家的 Minecraft 挖矿红包活动服。本项目认可并支持 LINUX DO 社区。
 
-编辑服的 FancyDialogs 村民交易、`/fishshop` 命令和隔离测试余额见 [村民商店说明](docs/fishshop.md)。统一更新入口为 `Update-Moyu-Editor.cmd`。
+想自己开服，请看[自行开服说明](docs/SELF_HOSTING.md)，存档和插件在 [Releases 页面](https://github.com/Aether-254/moyuwakuang-server/releases)。
 
-一个自费红包活动的 Paper 插件原型：玩家用 LINUX DO 登录，在共享 PVP 矿区挖矿、卖矿、购买装备，收手后由服务端调用 lafish API，把最终收益发到红包站的 **🐟额**。
+商人 NPC 的交易说明见[村民商店说明](docs/fishshop.md)。
 
-当前产物是可编译、带自动化测试的插件；还没有部署公网入口，也没有完成真实客户端、真实 OAuth 和真实付款联调。项目名称暂用“摸鱼挖矿”。
+玩家用 LINUX DO 账号登录，在共享 PVP 矿区挖矿、卖矿、购买装备。收手后，服务端调用 lafish 红包站 API，把最终收益发到玩家的 **🐟额**。
+
+## 当前状态
+
+- 插件带自动化测试。公开的开服包已在本机验证可以启动，并能加载地图、商店和账本。
+- 做过小规模彩排，跑通了 LINUX DO 登录、进服和 dry-run 结算。
+- **尚未验证真实转账到账**，也没有做过多人正式活动。正式发放前请先做小额测试。
+- 网页版可以通过链接自动连接服务器，但需要开服者自行搭建 `wss://` 入口。
 
 ## 已确定的玩法
 
@@ -21,7 +28,7 @@
 | 收手 | 结束本局、冻结剩余余额，进入 API 发放队列 |
 | 到账 | `destination=balance`，发到红包站 🐟额；玩家之后自行转出 |
 | 社交 | 可以丢普通物品给别人，禁止组队 |
-| 客户端目标 | 普通 Minecraft Java，以及 1.20 / 1.21+ 的 Eaglercraft JS / WASM |
+| 客户端 | Minecraft Java 1.21.11；网页版使用 TuffClient，需要额外搭建入口 |
 | MiniApp | 不做 |
 
 当前实现每个账号每场活动只有一局。到时自动收手，未卖出的矿不自动兑换。普通断线不会提前结算；如果断线时 30 分钟已经耗尽，则正常结束本局。
@@ -30,7 +37,7 @@
 
 ## 构建
 
-需要已安装的 **JDK 21**。使用 Gradle Wrapper 9.1.0，依赖 Paper API `1.21.11-R0.1-SNAPSHOT`，输出 Java 21 字节码。构建不再依赖某台电脑的绝对 JDK 路径。
+需要 **JDK 21 和 JDK 25**，并自行下载 FancyDialogs 1.4.0，准备步骤见[自行开服说明](docs/SELF_HOSTING.md#从源码构建)。使用 Gradle Wrapper 9.1.0，依赖 Paper API `1.21.11-R0.1-SNAPSHOT`，输出 Java 21 字节码。
 
 Windows PowerShell：
 
@@ -50,7 +57,7 @@ Linux：
 
 ## 本地安装和配置
 
-1. 准备一个独立的 **Paper 1.21.11 + Java 21** 活动服，把 JAR 放进 `plugins/`。该插件会统一调整所加载世界的难度、PVP 和部分游戏规则，不适合直接塞进已有生存服。[Paper 安装说明](https://docs.papermc.io/paper/getting-started/)
+1. 准备一个独立的 **Paper 1.21.11 + Java 25** 活动服，把 JAR 放进 `plugins/`。该插件会统一调整所加载世界的难度、PVP 和部分游戏规则，不适合直接塞进已有生存服。[Paper 安装说明](https://docs.papermc.io/paper/getting-started/)
 2. 首次启动生成 `plugins/MoyuMine/config.yml`，随后停服配置。默认坐标只是占位；需要准备出生区、出售区、等待登录区和实际矿区。
 3. 填写 `web.public-url`、`web.linuxdo.client-id`；LINUX DO Connect 回调地址必须是同一公开地址的 `/callback`。
 4. 在服务进程环境设置 `LINUXDO_CLIENT_SECRET` 和 `HB_API_KEY`。配置里的对应值为空时才读取环境变量；插件不会自动加载 `.env`。
@@ -67,7 +74,7 @@ Web 服务默认监听 `0.0.0.0:8765`，生产登录入口应提供 HTTPS。没�
 
 ## 没有公网 IP 时
 
-本机或局域网机器运行 Paper、插件 HTTP 服务，再通过具备公网入口的中转或隧道暴露需要的协议。接入层尚未配置，本仓库没有包含可直接使用的域名或隧道凭据。
+本机或局域网机器运行 Paper、插件 HTTP 服务，再通过具备公网入口的中转或隧道暴露需要的协议。本仓库不包含可直接使用的域名或隧道凭据。
 
 - 登录页需要 HTTP/HTTPS。
 - 浏览器游戏客户端需要其对应的 WebSocket/WSS 网关。
@@ -75,7 +82,7 @@ Web 服务默认监听 `0.0.0.0:8765`，生产登录入口应提供 HTTPS。没�
 
 HTTP 入口能打开不代表 Minecraft TCP 可直连，也不能把 WSS 地址直接填进普通 Java 客户端。最终地址确定后再填写 `web.java-help` 和 `web.web-help`。
 
-目前没有验证满足 1.20 / 1.21+、同时有 JS 和 WASM 的 Eaglercraft 构建与同服方案。旧客户端经协议转换连接高版本服务端，不能据此宣称浏览器客户端已满足版本目标。也没有声称支持基岩版。
+网页版客户端通过协议转换连接 1.21.11 服务端，搭建方式见[自行开服说明](docs/SELF_HOSTING.md#网页版一键进服)。不支持基岩版。
 
 接入代理时需要正确配置身份转发并隔离后端端口。尤其不能把可冒用管理员昵称的离线模式后端直接公开；当前插件保留了 OP 建图旁路，LINUX DO 登录不能替代代理和 Minecraft 管理员身份验证。
 
@@ -138,7 +145,7 @@ SQLite 位于 `plugins/MoyuMine/moyu.db`。金额一律使用整数分，账本�
 
 自动化测试使用临时 SQLite 和 `127.0.0.1` 模拟红包接口，不读取真实 Key，也不发送实际奖励。覆盖奖池守恒、交易回滚、限购、并发拾取、结算幂等、存档重开、一次性登录、会话撤销、CSRF、暂停计时、丢失回执后重启查单、完整回执校验、Key/地址变化和限流退避。
 
-还需要实际跑完：地图和矿区布置、两个真实玩家的 PVP/死亡/复活/退出续玩、JS 与 WASM 浏览器客户端、原生 Java 客户端入口、LINUX DO OAuth 回调，以及红包站的小额到账验证。这些尚未完成，当前 JAR 不能据此视为已通过正式开服验收。
+还需要验证：多名玩家完整游玩时的 PVP、死亡、复活和退出续玩，网页版从链接进入到完成一局的全流程，以及红包站的小额真实到账。完成这些验证前，不应视为已通过正式开服验收。
 
 
 ## 许可证
