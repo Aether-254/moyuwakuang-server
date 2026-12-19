@@ -2,7 +2,13 @@
 
 [LINUX DO](https://linux.do/) 社区玩家的 Minecraft 挖矿红包活动服。本项目认可并支持 LINUX DO 社区。
 
-想自己开服，请看[自行开服说明](docs/SELF_HOSTING.md)，存档和插件在 [Releases 页面](https://github.com/Aether-254/moyuwakuang-server/releases)。
+想自己开服，请看[自行开服说明](docs/SELF_HOSTING.md)。Linux 上可以运行：
+
+```bash
+curl -fsSL https://github.com/Aether-254/moyuwakuang-server/releases/latest/download/install.sh | bash
+```
+
+Windows 请在 [Releases 页面](https://github.com/Aether-254/moyuwakuang-server/releases)下载开服包，解压后运行 `start.bat`。域名、LINUX DO 应用和红包站 Key 需要自行准备。
 
 商人 NPC 的交易说明见[村民商店说明](docs/fishshop.md)。
 
@@ -13,7 +19,7 @@
 - 插件带自动化测试。公开的开服包已在本机验证可以启动，并能加载地图、商店和账本。
 - 做过小规模彩排，跑通了 LINUX DO 登录、进服和 dry-run 结算。
 - **尚未验证真实转账到账**，也没有做过多人正式活动。正式发放前请先做小额测试。
-- 网页版可以通过链接自动连接服务器，但需要开服者自行搭建 `wss://` 入口。
+- 启动脚本已在 Debian 12 容器和 Windows 11 上验证：能从零下载、配置和启动，网页版可以从 `/play` 链接直接进入世界。尚未在真实域名和公网服务器上验证自动申请证书。
 
 ## 已确定的玩法
 
@@ -28,7 +34,7 @@
 | 收手 | 结束本局、冻结剩余余额，进入 API 发放队列 |
 | 到账 | `destination=balance`，发到红包站 🐟额；玩家之后自行转出 |
 | 社交 | 可以丢普通物品给别人，禁止组队 |
-| 客户端 | Minecraft Java 1.21.11；网页版使用 TuffClient，需要额外搭建入口 |
+| 客户端 | Minecraft Java 1.21.11；网页版使用 TuffClient |
 | MiniApp | 不做 |
 
 当前实现每个账号每场活动只有一局。到时自动收手，未卖出的矿不自动兑换。普通断线不会提前结算；如果断线时 30 分钟已经耗尽，则正常结束本局。
@@ -145,7 +151,7 @@ SQLite 位于 `plugins/MoyuMine/moyu.db`。金额一律使用整数分，账本�
 
 自动化测试使用临时 SQLite 和 `127.0.0.1` 模拟红包接口，不读取真实 Key，也不发送实际奖励。覆盖奖池守恒、交易回滚、限购、并发拾取、结算幂等、存档重开、一次性登录、会话撤销、CSRF、暂停计时、丢失回执后重启查单、完整回执校验、Key/地址变化和限流退避。
 
-还需要验证：多名玩家完整游玩时的 PVP、死亡、复活和退出续玩，网页版从链接进入到完成一局的全流程，以及红包站的小额真实到账。完成这些验证前，不应视为已通过正式开服验收。
+还需要验证：多名玩家完整游玩时的 PVP、死亡、复活和退出续玩，网页版登录并完成一局的全流程，以及红包站的小额真实到账。完成这些验证前，不应视为已通过正式开服验收。
 
 
 ## 许可证
